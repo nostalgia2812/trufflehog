@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0.0",
+  "id": "trufflehog",
+  "name": "TruffleHog",
+  "hub_manifest": "https://github.com/nostalgia2812/.github/blob/claude/tooling-filing-system-uG7Gs/.tooling/tool_manifest.json",
+  "category": "secret-scanning",
+  "subcategory": "credential-hunting",
+  "description": "Searches through git repositories for secrets, digging deep into commit history and branches",
+  "language": "Go",
+  "license": "AGPL-3.0",
+  "maintainer": "nostalgia2812",
+  "status": "active",
+  "priority": "critical",
+  "install": {
+    "go": "go install github.com/trufflesecurity/trufflehog/v3@latest",
+    "brew": "brew install trufflehog",
+    "docker": "docker pull ghcr.io/trufflesecurity/trufflehog:latest",
+    "script": "curl -sSfL https://raw.githubusercontent.com/trufflesecurity/trufflehog/main/scripts/install.sh | sh -s -- -b /usr/local/bin"
+  },
+  "health_check": "trufflehog --version",
+  "config_files": [".trufflehog.yml"],
+  "ci_integration": ".github/workflows/security-scan.yml",
+  "documentation": "https://github.com/nostalgia2812/.github/blob/claude/tooling-filing-system-uG7Gs/TOOLS_INDEX.md#trufflehog",
+  "tags": ["secrets", "scanning", "credentials", "git-history", "ci-cd", "critical"],
+  "related_tools": ["gitleaks"],
+  "last_updated": "2026-03-20"
+}
